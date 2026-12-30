@@ -1,25 +1,29 @@
-import RootNavbar from "@/app/components/root/Navbar";
-import AboutCards from "@/app/components/root/AboutCards"
-import Footer from "@/app/components/root/Footer";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
 import AboutHeroSection from "@/app/components/root/AboutHeroSection";
+import AboutCards from "@/app/components/root/AboutCards";
 
 export const metadata = {
-    title: "Sobre Nós",
-    description: "Conheça a história e o compromisso da Rede Salomão com o bem-estar, a inclusão social e o acolhimento terapêutico de excelência em Santa Catarina.",
-    keywords: ["Quem somos", "História", "Missão", "Valores", "Rede Salomão", "Acolhimento", "Inclusão"],
+    title: "Sobre a Rede",
+    description:
+        "Conheça a história, missão, valores, governança e base normativa da Rede Salomão no cuidado em Saúde Mental (SRT) e Inclusão Social (SRI) em Santa Catarina.",
+    keywords: [
+        "Sobre a Rede Salomão",
+        "Missão Visão Valores",
+        "Saúde Mental Santa Catarina",
+        "Residencial Terapêutico",
+        "Residência Inclusiva",
+        "ILPIs",
+        "RAPS",
+        "SUAS",
+    ],
 };
 
-export default function Page() {
+export default function SobrePage() {
     return (
         <>
-            <RootNavbar/>
-            <main id="conteudo">
-                <AboutHeroSection />
-                <AboutCards />
-            </main>
-            <WhatsAppButton/>
-            <Footer/>
+            <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Sobre a Rede" }]} />
+            <AboutHeroSection />
+            <AboutCards />
         </>
     );
 }

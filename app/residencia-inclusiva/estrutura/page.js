@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { riConfig } from "@/app/config/ri.config";
+import { getActiveUnitsByService } from "@/app/config/units.config";
 
-export default function EstruturaRedirect() {
-    const firstUnitId = riConfig.unidades[0].id;
-    redirect(`/residencia-inclusiva/estrutura/${firstUnitId}`);
+export default function EstruturaRiRedirect() {
+    const firstUnit = getActiveUnitsByService("SRI")[0];
+    redirect(firstUnit ? firstUnit.structurePath : "/unidades?servico=SRI");
 }

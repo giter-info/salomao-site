@@ -1,29 +1,33 @@
-import SharedNavbar from "@/app/components/shared/SharedNavbar";
-import SharedFooter from "@/app/components/shared/SharedFooter";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
-import ApresentacaoRiClient from "./ApresentacaoRiClient";
-import { riConfig } from "@/app/config/ri.config";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import ServiceSubnav from "@/app/components/layout/ServiceSubnav";
+import ApresentacaoRiClient from "@/app/apresentacao-ri/ApresentacaoRiClient";
 
 export const metadata = {
-    title: "Apresentação da Residência Inclusiva - Rede Salomão",
-    description: "Conheça a proposta técnica da Residência Inclusiva Salomão. Entenda os nossos objetivos de acolhimento, infraestrutura física acessível e equipe de referência.",
+    title: "Proposta Técnica — Residência Inclusiva (SRI)",
+    description:
+        "Conheça a proposta técnica da Residência Inclusiva Salomão para Pessoas com Deficiência (PcD): objetivos, acessibilidade NBR 9050, equipe de referência e unidade em Blumenau.",
     keywords: [
-        "Apresentação Residência Inclusiva",
+        "Proposta Técnica Residência Inclusiva",
         "Residência Inclusiva Salomão",
-        "Acolhimento Deficientes",
+        "Pessoas com Deficiência",
         "Acessibilidade NBR 9050",
-        "Rede Salomão",
-        "Plano de Atendimento Singular"
+        "Resolução CNAS 109",
+        "LBI",
     ],
 };
 
-export default function Page() {
+export default function ApresentacaoRiPage() {
     return (
         <>
-            <SharedNavbar config={riConfig} />
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Residência Inclusiva (SRI)", href: "/residencia-inclusiva" },
+                    { label: "Proposta Técnica" },
+                ]}
+            />
+            <ServiceSubnav serviceKey="SRI" />
             <ApresentacaoRiClient />
-            <WhatsAppButton/>
-            <SharedFooter config={riConfig} />
         </>
     );
 }

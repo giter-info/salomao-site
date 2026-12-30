@@ -1,19 +1,15 @@
-import Navbar from "@/app/components/root/Navbar";
-import Footer from "@/app/components/root/Footer";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
-import MarketingClient from "./MarketingClient";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import MarketingClient from "@/app/marketing-salomao/MarketingClient";
 
 export const metadata = {
-    title: "Marketing Salomão",
+    title: "Marketing Salomão — Soluções Corporativas B2B",
     description:
-        "Marketing corporativo B2B focado em resultados, autoridade e expansão de mercado. Soluções personalizadas para empresas em Blumenau, Chapecó e Santa Catarina.",
+        "Frente de marketing corporativo B2B do ecossistema Salomão: estratégia, autoridade de marca, performance e expansão de mercado em Santa Catarina.",
     keywords: [
         "Marketing Salomão",
         "Marketing Corporativo",
         "Marketing B2B",
-        "Agência de Marketing",
-        "Blumenau",
-        "Chapecó",
+        "Posicionamento de Marca",
         "Santa Catarina",
     ],
 };
@@ -21,10 +17,14 @@ export const metadata = {
 export default function MarketingSalomaoPage() {
     return (
         <>
-            <Navbar/>
-            <MarketingClient/>
-            <WhatsAppButton/>
-            <Footer/>
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Ecossistema Corporativo" },
+                    { label: "Marketing Salomão" },
+                ]}
+            />
+            <MarketingClient />
         </>
     );
 }

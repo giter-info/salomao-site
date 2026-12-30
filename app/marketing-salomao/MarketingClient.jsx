@@ -1,36 +1,55 @@
 "use client";
-import {useState} from "react";
-import * as motion from "framer-motion/client";
-import {FaArrowRight, FaChartLine, FaBullhorn, FaSearch, FaUsers, FaWhatsapp} from "react-icons/fa";
-import {buildWhatsappUrl} from "@/app/config/whatsapp.config";
-import {EVENTS, trackEvent} from "@/app/config/analytics.config";
+import { useState } from "react";
+import Link from "next/link";
+import { FaArrowRight, FaBullhorn, FaChartLine, FaSearch, FaUsers, FaWhatsapp } from "react-icons/fa";
 import GoldMesh from "@/app/components/layout/GoldMesh";
+import { buildWhatsappUrl } from "@/app/config/whatsapp.config";
+import { EVENTS, trackEvent } from "@/app/config/analytics.config";
 
-const AGENDAR_URL = buildWhatsappUrl("Gostaria de agendar uma reunião sobre marketing.");
+const AGENDAR_URL = buildWhatsappUrl("Olá! Gostaria de agendar uma reunião sobre soluções B2B da Marketing Salomão.");
 
 const SOLUCOES = [
-    {icon: FaSearch, titulo: "Estratégia & Posicionamento", texto: "Diagnóstico, posicionamento de marca e plano de crescimento alinhado ao seu momento de mercado."},
-    {icon: FaBullhorn, titulo: "Autoridade & Conteúdo", texto: "Conteúdo institucional, reputação digital e presença consistente para consolidar autoridade no setor."},
-    {icon: FaChartLine, titulo: "Performance & Resultados", texto: "Campanhas orientadas a métricas, funis de conversão e acompanhamento contínuo de resultados."},
-    {icon: FaUsers, titulo: "Expansão de Mercado", texto: "Aquisição de clientes, captação de oportunidades e suporte à expansão comercial da sua empresa."},
+    {
+        icon: FaSearch,
+        titulo: "Estratégia & Posicionamento",
+        texto: "Diagnóstico, posicionamento de marca e plano de crescimento alinhado ao momento da sua empresa.",
+    },
+    {
+        icon: FaBullhorn,
+        titulo: "Autoridade & Conteúdo",
+        texto: "Conteúdo institucional, reputação digital e presença consistente para consolidar autoridade no setor.",
+    },
+    {
+        icon: FaChartLine,
+        titulo: "Performance & Resultados",
+        texto: "Campanhas orientadas a métricas, funis de conversão e acompanhamento contínuo de indicadores.",
+    },
+    {
+        icon: FaUsers,
+        titulo: "Expansão de Mercado",
+        texto: "Aquisição qualificada de clientes e suporte à expansão comercial da sua operação B2B.",
+    },
 ];
 
-const containerVariants = {
-    hidden: {opacity: 0},
-    visible: {opacity: 1, transition: {staggerChildren: 0.15, delayChildren: 0.1}},
-};
-
-const itemVariants = {
-    hidden: {opacity: 0, y: 30},
-    visible: {opacity: 1, y: 0, transition: {duration: 0.7, ease: "easeOut"}},
-};
-
 export default function MarketingClient() {
-    const [form, setForm] = useState({nome: "", empresa: "", email: "", telefone: "", mensagem: ""});
+    const [form, setForm] = useState({
+        nome: "",
+        empresa: "",
+        email: "",
+        telefone: "",
+        mensagem: "",
+        lgpdAccepted: false,
+    });
     const [status, setStatus] = useState("idle");
     const [errors, setErrors] = useState({});
 
-    const handleChange = (e) => setForm({...form, [e.target.name]: e.target.value});
+    const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setForm((prev) => ({
+            ...prev,
+            [name]: type === "checkbox" ? checked : value,
+        }));
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -39,8 +58,8 @@ export default function MarketingClient() {
         try {
             const response = await fetch("/api/lead", {
                 method: "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify(form),
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ origin: "marketing", ...form }),
             });
             const result = await response.json();
 
@@ -50,8 +69,8 @@ export default function MarketingClient() {
                 return;
             }
 
-            window.open(result.whatsappUrl, "_blank", "noopener");
-            trackEvent(EVENTS.leadSubmit, {form: "marketing-salomao", empresa: form.empresa});
+            window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+            trackEvent(EVENTS.leadSubmit, { form: "marketing-salomao", empresa: form.empresa });
             setStatus("sent");
         } catch {
             setStatus("error");
@@ -59,124 +78,95 @@ export default function MarketingClient() {
     };
 
     const inputClass =
-        "w-full rounded-xl border border-slate-200 dark:border-brand-gold/20 bg-white dark:bg-brand-green-dark px-4 py-3 text-sm text-brand-ink dark:text-brand-offwhite placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:border-brand-gold transition-all";
+        "w-full rounded-xl border border-brand-divider dark:border-brand-gold/25 bg-brand-offwhite/60 dark:bg-brand-green-dark px-4 py-3 text-sm text-brand-ink dark:text-brand-offwhite placeholder:text-brand-ink/45 dark:placeholder:text-brand-offwhite/45 focus:outline-none focus:ring-2 focus:ring-brand-gold";
 
     return (
-        <main id="conteudo" className="bg-brand-offwhite">
+        <div className="bg-brand-offwhite dark:bg-brand-green-dark">
             {/* Hero B2B */}
-            <section className="bg-brand-green pt-32 pb-24 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-15 -z-10">
-                    <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/40"/>
-                </div>
+            <section className="relative bg-brand-green text-brand-offwhite py-20 sm:py-24 overflow-hidden">
                 <GoldMesh />
-                <div className="container mx-auto px-4">
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        className="max-w-4xl mx-auto text-center"
-                    >
-                        <motion.span
-                            variants={itemVariants}
-                            className="inline-block text-brand-gold font-bold uppercase tracking-[0.25em] text-sm mb-5"
-                        >
-                            Marketing Salomão
-                        </motion.span>
-                        <motion.h1
-                            variants={itemVariants}
-                            className="font-serif text-4xl sm:text-6xl text-white leading-tight mb-6"
-                        >
-                            Potencialize sua empresa com marketing corporativo
-                        </motion.h1>
-                        <motion.p variants={itemVariants} className="text-brand-offwhite/80 text-lg sm:text-xl leading-relaxed max-w-3xl mx-auto">
-                            Estratégias de marketing corporativo focadas em resultados, autoridade e expansão de
-                            mercado. Soluções personalizadas para o setor B2B.
-                        </motion.p>
+                <div className="container mx-auto px-4 max-w-4xl text-center relative z-10">
+                    <span className="inline-block text-brand-gold-light font-bold uppercase tracking-[0.25em] text-xs sm:text-sm mb-4">
+                        Ecossistema Corporativo B2B · Marketing Salomão
+                    </span>
+                    <h1 className="font-serif text-4xl sm:text-6xl font-bold text-white leading-tight mb-6">
+                        Potencialize sua empresa com marketing corporativo
+                    </h1>
+                    <p className="text-brand-offwhite/85 text-base sm:text-xl leading-relaxed max-w-3xl mx-auto">
+                        Estratégias de marketing B2B focadas em posicionamento, autoridade institucional e expansão sustentável de mercado.
+                    </p>
 
-                        <motion.div variants={itemVariants} className="flex flex-wrap gap-4 justify-center mt-10">
-                            <a
-                                href="#form-lead"
-                                className="inline-flex items-center gap-2 bg-brand-gold text-brand-green font-bold px-8 py-4 rounded-full hover:bg-brand-gold-light transition-all duration-300 shadow-lg"
-                            >
-                                Solicitar proposta <FaArrowRight/>
-                            </a>
-                            <a
-                                href={AGENDAR_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 border-2 border-brand-gold/60 text-brand-gold font-bold px-8 py-4 rounded-full hover:bg-brand-gold/10 transition-all duration-300"
-                            >
-                                <FaWhatsapp/> Agendar reunião
-                            </a>
-                        </motion.div>
-                    </motion.div>
+                    <div className="flex flex-wrap gap-4 justify-center mt-10">
+                        <a href="#solicitar-proposta" className="btn-primary text-sm sm:text-base px-8">
+                            <span>Solicitar proposta</span>
+                            <FaArrowRight aria-hidden="true" size={14} />
+                        </a>
+                        <a
+                            href={AGENDAR_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-outline-dark text-sm sm:text-base px-8"
+                        >
+                            <FaWhatsapp aria-hidden="true" size={17} />
+                            <span>Agendar reunião</span>
+                        </a>
+                    </div>
                 </div>
             </section>
 
             {/* Soluções */}
-            <section className="py-24">
-                <div className="container mx-auto px-4">
+            <section className="py-20">
+                <div className="container mx-auto px-4 max-w-6xl">
                     <div className="text-center max-w-3xl mx-auto mb-14">
-                        <span className="text-brand-green font-bold uppercase tracking-[0.2em] text-sm">Soluções B2B</span>
-                        <h2 className="font-serif text-4xl md:text-5xl text-brand-green mt-3">
-                            Do diagnóstico à expansão
+                        <span className="text-brand-gold-text dark:text-brand-gold-light font-bold uppercase tracking-[0.2em] text-xs sm:text-sm">
+                            Soluções B2B
+                        </span>
+                        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-brand-green dark:text-brand-offwhite mt-3">
+                            Do diagnóstico à expansão comercial
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {SOLUCOES.map(({icon: Icon, titulo, texto}, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={{opacity: 0, y: 40}}
-                                whileInView={{opacity: 1, y: 0}}
-                                viewport={{once: true, margin: "-60px"}}
-                                transition={{duration: 0.6, delay: idx * 0.1}}
-                                whileHover={{y: -8}}
-                                className="bg-white dark:bg-brand-green-dark rounded-3xl p-7 border border-slate-200 dark:border-brand-gold/20 shadow-sm hover:shadow-xl hover:border-brand-gold/40 transition-all duration-300"
-                            >
-                                <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green dark:bg-brand-gold/15 dark:text-brand-gold-light flex items-center justify-center mb-5 text-xl">
-                                    <Icon/>
-                                </div>
-                                <h3 className="font-serif text-lg text-brand-green mb-2">{titulo}</h3>
-                                <p className="text-brand-ink/70 text-sm leading-relaxed">{texto}</p>
-                            </motion.div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {SOLUCOES.map(({ icon: Icon, titulo, texto }) => (
+                            <div key={titulo} className="surface-card p-7">
+                                <span className="w-12 h-12 rounded-xl bg-brand-green/10 dark:bg-brand-gold/15 text-brand-green dark:text-brand-gold-light flex items-center justify-center mb-5 text-xl">
+                                    <Icon aria-hidden="true" />
+                                </span>
+                                <h3 className="font-serif text-lg font-bold text-brand-green dark:text-brand-offwhite mb-2">
+                                    {titulo}
+                                </h3>
+                                <p className="text-brand-ink/80 dark:text-brand-offwhite/80 text-sm leading-relaxed">
+                                    {texto}
+                                </p>
+                            </div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* Coesão de marca */}
-            <section className="bg-brand-green py-20">
-                <div className="container mx-auto px-4 max-w-4xl text-center">
-                    <span className="text-brand-gold font-bold uppercase tracking-[0.2em] text-sm">Coesão de marca</span>
-                    <h2 className="font-serif text-3xl md:text-4xl text-white mt-3 mb-5">
-                        A mesma arquitetura da Rede, com tom corporativo
-                    </h2>
-                    <p className="text-brand-offwhite/80 text-lg leading-relaxed">
-                        A Marketing Salomão fala a língua da Rede Salomão — estrutura, confiança e propósito — mas com
-                        identidade, mensagem e ritmo próprios do universo B2B.
-                    </p>
-                </div>
-            </section>
-
-            {/* Formulário de captura de leads */}
-            <section id="form-lead" className="py-24 scroll-mt-20">
+            {/* Formulário de Proposta Comercial */}
+            <section id="solicitar-proposta" className="py-20 scroll-mt-24 border-t border-brand-divider dark:border-brand-gold/20">
                 <div className="container mx-auto px-4 max-w-3xl">
                     <div className="text-center mb-10">
-                        <span className="text-brand-green font-bold uppercase tracking-[0.2em] text-sm">Captura de Leads</span>
-                        <h2 className="font-serif text-4xl md:text-5xl text-brand-green mt-3 mb-4">
-                            Vamos conversar sobre sua empresa?
+                        <span className="text-brand-gold-text dark:text-brand-gold-light font-bold uppercase tracking-[0.2em] text-xs sm:text-sm">
+                            Atendimento Comercial B2B
+                        </span>
+                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-green dark:text-brand-offwhite mt-3 mb-3">
+                            Solicite uma proposta personalizada
                         </h2>
-                        <p className="text-brand-ink/70">
-                            Preencha os dados e nosso time entra em contato — ou fale agora pelo WhatsApp.
+                        <p className="text-brand-ink/75 dark:text-brand-offwhite/80 text-sm sm:text-base">
+                            Preencha os dados da sua empresa para iniciar uma conversa objetiva com nosso time.
                         </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="bg-white dark:bg-brand-green-dark rounded-3xl border border-slate-200 dark:border-brand-gold/20 shadow-sm p-8 space-y-5">
+                    <form onSubmit={handleSubmit} noValidate className="surface-card p-8 space-y-5">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <label className="block">
-                                <span className="text-sm font-semibold text-brand-green">Nome*</span>
+                            <div>
+                                <label htmlFor="mk-nome" className="block text-sm font-semibold text-brand-green dark:text-brand-offwhite mb-1.5">
+                                    Nome *
+                                </label>
                                 <input
+                                    id="mk-nome"
                                     name="nome"
                                     value={form.nome}
                                     onChange={handleChange}
@@ -185,10 +175,14 @@ export default function MarketingClient() {
                                     className={inputClass}
                                     placeholder="Seu nome"
                                 />
-                            </label>
-                            <label className="block">
-                                <span className="text-sm font-semibold text-brand-green">Empresa*</span>
+                                {errors.nome && <p className="mt-1 text-xs font-semibold text-red-700 dark:text-red-300" role="alert">{errors.nome}</p>}
+                            </div>
+                            <div>
+                                <label htmlFor="mk-empresa" className="block text-sm font-semibold text-brand-green dark:text-brand-offwhite mb-1.5">
+                                    Empresa *
+                                </label>
                                 <input
+                                    id="mk-empresa"
                                     name="empresa"
                                     value={form.empresa}
                                     onChange={handleChange}
@@ -197,10 +191,14 @@ export default function MarketingClient() {
                                     className={inputClass}
                                     placeholder="Nome da empresa"
                                 />
-                            </label>
-                            <label className="block">
-                                <span className="text-sm font-semibold text-brand-green">E-mail*</span>
+                                {errors.empresa && <p className="mt-1 text-xs font-semibold text-red-700 dark:text-red-300" role="alert">{errors.empresa}</p>}
+                            </div>
+                            <div>
+                                <label htmlFor="mk-email" className="block text-sm font-semibold text-brand-green dark:text-brand-offwhite mb-1.5">
+                                    E-mail corporativo *
+                                </label>
                                 <input
+                                    id="mk-email"
                                     name="email"
                                     type="email"
                                     value={form.email}
@@ -208,12 +206,16 @@ export default function MarketingClient() {
                                     required
                                     autoComplete="email"
                                     className={inputClass}
-                                    placeholder="voce@empresa.com"
+                                    placeholder="voce@empresa.com.br"
                                 />
-                            </label>
-                            <label className="block">
-                                <span className="text-sm font-semibold text-brand-green">Telefone*</span>
+                                {errors.email && <p className="mt-1 text-xs font-semibold text-red-700 dark:text-red-300" role="alert">{errors.email}</p>}
+                            </div>
+                            <div>
+                                <label htmlFor="mk-telefone" className="block text-sm font-semibold text-brand-green dark:text-brand-offwhite mb-1.5">
+                                    WhatsApp / Telefone *
+                                </label>
                                 <input
+                                    id="mk-telefone"
                                     name="telefone"
                                     value={form.telefone}
                                     onChange={handleChange}
@@ -222,47 +224,72 @@ export default function MarketingClient() {
                                     className={inputClass}
                                     placeholder="(47) 99999-9999"
                                 />
-                            </label>
+                                {errors.telefone && <p className="mt-1 text-xs font-semibold text-red-700 dark:text-red-300" role="alert">{errors.telefone}</p>}
+                            </div>
                         </div>
 
-                        <label className="block">
-                            <span className="text-sm font-semibold text-brand-green">Como podemos ajudar?</span>
+                        <div>
+                            <label htmlFor="mk-mensagem" className="block text-sm font-semibold text-brand-green dark:text-brand-offwhite mb-1.5">
+                                Como podemos ajudar sua empresa?
+                            </label>
                             <textarea
+                                id="mk-mensagem"
                                 name="mensagem"
                                 value={form.mensagem}
                                 onChange={handleChange}
                                 rows={4}
                                 className={inputClass}
-                                placeholder="Conte brevemente seu desafio de marketing"
+                                placeholder="Conte brevemente seu objetivo comercial ou de posicionamento"
                             />
-                        </label>
+                        </div>
+
+                        <div>
+                            <label className="flex items-start gap-3 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    name="lgpdAccepted"
+                                    checked={form.lgpdAccepted}
+                                    onChange={handleChange}
+                                    required
+                                    className="mt-1 w-5 h-5 rounded accent-brand-green shrink-0"
+                                />
+                                <span className="text-xs sm:text-sm text-brand-ink/80 dark:text-brand-offwhite/85 leading-relaxed">
+                                    Concordo com o tratamento dos meus dados conforme a{" "}
+                                    <Link href="/privacidade" className="font-bold text-brand-green dark:text-brand-gold-light underline">
+                                        Política de Privacidade (LGPD)
+                                    </Link>
+                                    . *
+                                </span>
+                            </label>
+                            {errors.lgpdAccepted && (
+                                <p className="mt-1 text-xs font-semibold text-red-700 dark:text-red-300" role="alert">
+                                    {errors.lgpdAccepted}
+                                </p>
+                            )}
+                        </div>
 
                         <button
                             type="submit"
                             disabled={status === "loading"}
-                            className="w-full bg-brand-gold text-brand-green font-bold py-4 rounded-full hover:bg-brand-gold-light transition-all duration-300 shadow-md inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="btn-primary w-full py-4 text-sm sm:text-base"
                         >
-                            {status === "loading" ? "Enviando..." : "Enviar pelo WhatsApp"} <FaArrowRight/>
+                            <span>{status === "loading" ? "Enviando..." : "Enviar solicitação pelo WhatsApp"}</span>
+                            <FaArrowRight aria-hidden="true" size={14} />
                         </button>
 
-                        {errors.nome && <p className="text-center text-sm text-red-600" role="alert">{errors.nome}</p>}
-                        {errors.empresa && <p className="text-center text-sm text-red-600" role="alert">{errors.empresa}</p>}
-                        {errors.email && <p className="text-center text-sm text-red-600" role="alert">{errors.email}</p>}
-                        {errors.telefone && <p className="text-center text-sm text-red-600" role="alert">{errors.telefone}</p>}
                         {status === "error" && !Object.keys(errors).length && (
-                            <p className="text-center text-sm text-red-600" role="alert">
-                                Não foi possível processar agora. Tente novamente ou fale pelo WhatsApp.
+                            <p className="text-center text-sm text-red-700 dark:text-red-300" role="alert">
+                                Não foi possível processar agora. Tente novamente ou fale diretamente pelo WhatsApp.
                             </p>
                         )}
-
                         {status === "sent" && (
-                            <p className="text-center text-sm text-brand-green font-semibold" role="status">
-                                Dados preparados — conclua o envio no WhatsApp que foi aberto.
+                            <p className="text-center text-sm text-brand-green dark:text-brand-gold-light font-semibold" role="status">
+                                Solicitação preparada — conclua o envio no WhatsApp que foi aberto.
                             </p>
                         )}
                     </form>
                 </div>
             </section>
-        </main>
+        </div>
     );
 }

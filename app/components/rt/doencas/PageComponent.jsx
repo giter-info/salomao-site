@@ -1,117 +1,65 @@
 "use client";
-import { motion } from "framer-motion";
-import CardsGrid from "@/app/components/rt/doencas/CardsGrid";
 import Image from "next/image";
-import logo from "@/app/images/layout/logo-rt.png";
 import { FaChevronDown } from "react-icons/fa";
+import BrandLogo from "@/app/components/layout/BrandLogo";
 import GoldMesh from "@/app/components/layout/GoldMesh";
+import CardsGrid from "@/app/components/rt/doencas/CardsGrid";
+import EmergencyNotice from "@/app/components/shared/EmergencyNotice";
 
 export default function DoencasPageComponent() {
     const scrollToContent = () => {
-        const contentSection = document.getElementById("doencas-content");
-        if (contentSection) {
-            contentSection.scrollIntoView({ behavior: "smooth" });
-        }
-    };
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.3,
-                delayChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8, ease: "easeOut" },
-        },
+        document.getElementById("doencas-content")?.scrollIntoView({ behavior: "smooth" });
     };
 
     return (
         <>
-            {/* Hero Section */}
-            <section className="relative min-h-[60vh] flex items-center overflow-hidden pt-20 bg-brand-green">
-                <motion.div
-                    initial={{ scale: 1.1, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1.5, ease: "easeOut" }}
-                    className="absolute inset-0 -z-10"
-                >
+            <section className="relative bg-brand-green text-brand-offwhite py-16 sm:py-24 overflow-hidden">
+                <div className="absolute inset-0 -z-10">
                     <Image
                         src="/bg-rt.webp"
-                        alt="Background"
+                        alt=""
+                        aria-hidden="true"
                         fill
                         priority
-                        className="object-cover opacity-25"
+                        className="object-cover opacity-20"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-brand-green-dark/95 via-brand-green/90 to-brand-green-dark/95" />
-                </motion.div>
-
+                    <div className="absolute inset-0 bg-gradient-to-b from-brand-green-dark/95 via-brand-green/92 to-brand-green-dark/95" />
+                </div>
                 <GoldMesh />
 
-                <div className="container mx-auto px-4 z-10">
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        className="text-center"
+                <div className="container mx-auto px-4 max-w-4xl text-center relative z-10">
+                    <BrandLogo variant="emblem" forceTheme="dark" className="mb-6" />
+                    <span className="block text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold-light mb-3">
+                        Saúde Mental · Classificação CID-10
+                    </span>
+                    <h1 className="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+                        Transtornos Atendidos
+                    </h1>
+                    <p className="text-brand-offwhite/85 text-base sm:text-lg max-w-2xl mx-auto mt-4">
+                        Informações claras sobre os principais transtornos psicóticos e de humor acompanhados no Serviço Residencial Terapêutico.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={scrollToContent}
+                        className="mt-8 btn-outline-dark text-sm"
                     >
-                        <motion.div variants={itemVariants} className="mb-8">
-                            <Image
-                                src={logo}
-                                alt="Logo"
-                                className="w-40 md:w-56 h-auto mx-auto"
-                                priority
-                            />
-                        </motion.div>
-                        
-                        <motion.h2
-                            variants={itemVariants}
-                            className="font-serif text-4xl md:text-6xl font-bold text-brand-gold mb-10 drop-shadow-sm"
-                        >
-                            Doenças Atendidas
-                        </motion.h2>
-
-                        <motion.button
-                            variants={itemVariants}
-                            onClick={scrollToContent}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="bg-brand-gold/10 border border-brand-gold/40 text-brand-gold backdrop-blur-sm px-8 py-4 rounded-full font-bold transition-all hover:bg-brand-gold/20 inline-flex items-center gap-2"
-                        >
-                            Ver doenças <FaChevronDown className="text-sm" />
-                        </motion.button>
-                    </motion.div>
-                </div>
-                
-                <div className="absolute inset-0 opacity-10 -z-10">
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20"></div>
+                        <span>Consultar transtornos</span>
+                        <FaChevronDown aria-hidden="true" size={13} />
+                    </button>
                 </div>
             </section>
 
-            {/* Content Section */}
-            <section id="doencas-content" className="py-24 bg-brand-offwhite dark:bg-brand-green-dark scroll-mt-20">
-                <div className="container mx-auto px-4">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="bg-white dark:bg-brand-green-light rounded-3xl border border-slate-200 dark:border-brand-gold/15 shadow-sm p-8 max-w-4xl mx-auto mb-16"
-                    >
-                        <p className="text-brand-ink/75 dark:text-brand-offwhite/80 text-base md:text-lg leading-relaxed text-center font-medium">
-                            Os <strong className="text-brand-green dark:text-brand-gold">Transtornos Psicóticos</strong>, principal enfoque do Residencial Salomão, caracterizam-se como distorções do pensamento e da percepção e por afetos inapropriados ou embotados. Usualmente mantém-se clara a consciência e a capacidade intelectual, embora certos déficits cognitivos possam evoluir no curso do tempo.
+            <section id="doencas-content" className="py-16 sm:py-20 bg-brand-offwhite dark:bg-brand-green-dark scroll-mt-20">
+                <div className="container mx-auto px-4 max-w-4xl space-y-12">
+                    <div className="surface-card p-7 sm:p-8 text-center">
+                        <p className="text-brand-ink/85 dark:text-brand-offwhite/85 text-base sm:text-lg leading-relaxed">
+                            Os <strong className="text-brand-green dark:text-brand-gold-light">Transtornos Psicóticos</strong>, principal enfoque do Residencial Terapêutico Salomão, caracterizam-se por alterações do pensamento e da percepção que requerem cuidado contínuo, medicação assistida e suporte psicossocial em ambiente de lar.
                         </p>
-                    </motion.div>
-                    
+                    </div>
+
                     <CardsGrid />
+
+                    <EmergencyNotice />
                 </div>
             </section>
         </>

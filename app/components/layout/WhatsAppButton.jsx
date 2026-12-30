@@ -1,122 +1,114 @@
 "use client";
-import { useState, useEffect } from "react";
-import * as motion from "framer-motion/client";
-import { FaWhatsapp } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaTimes, FaWhatsapp } from "react-icons/fa";
 import { usePathname } from "next/navigation";
-import { rtConfig } from "@/app/config/rt.config";
-import { riConfig } from "@/app/config/ri.config";
+import { buildWhatsappUrl } from "@/app/config/whatsapp.config";
+
+function getContextCopy(pathname) {
+    if (pathname?.startsWith("/residencia-inclusiva") || pathname === "/apresentacao-ri") {
+        return {
+            balloonText: "Dúvidas sobre Residência Inclusiva (SRI)? Fale com nossa equipe!",
+            message: "Olá! Gostaria de falar com a equipe sobre a Residência Inclusiva (SRI).",
+        };
+    }
+    if (pathname?.startsWith("/residencial-terapeutico") || pathname === "/apresentacao") {
+        return {
+            balloonText: "Dúvidas sobre Residencial Terapêutico (SRT)? Fale com nossa equipe!",
+            message: "Olá! Gostaria de falar com a equipe sobre o Residencial Terapêutico (SRT).",
+        };
+    }
+    if (pathname?.startsWith("/parcerias-publicas")) {
+        return {
+            balloonText: "Gestor público ou equipe RAPS/SUAS? Fale direto conosco.",
+            message: "Olá! Sou gestor/profissional da rede pública (RAPS/SUAS) e gostaria de informações institucionais.",
+        };
+    }
+    if (pathname?.startsWith("/marketing-salomao")) {
+        return {
+            balloonText: "Quer conversar sobre soluções B2B da Marketing Salomão?",
+            message: "Olá! Gostaria de falar sobre soluções da Marketing Salomão.",
+        };
+    }
+    return {
+        balloonText: "Precisa de orientação sobre acolhimento? Estamos aqui para ajudar.",
+        message: "Olá! Vim pelo site da Rede Salomão e gostaria de conversar com a equipe de acolhimento.",
+    };
+}
 
 export default function WhatsAppButton() {
     const pathname = usePathname();
-    const [scrollCount, setScrollCount] = useState(0);
     const [showBalloon, setShowBalloon] = useState(false);
-    const [balloonClosed, setBalloonClosed] = useState(false); // Estado para controlar o fechamento
+    const [balloonDismissed, setBalloonDismissed] = useState(false);
 
-    // Carrega a configuração dinâmica com base no pathname
-    let socials = rtConfig.socials; // Default
-    let balloonTitle = "Olá! 👋";
-    let balloonText = "Como podemos ajudar hoje?";
-
-    if (pathname?.startsWith("/residencia-inclusiva")) {
-        socials = riConfig.socials;
-        balloonText = "Dúvidas sobre Residência Inclusiva? Fale conosco!";
-    } else if (pathname?.startsWith("/residencial-terapeutico")) {
-        socials = rtConfig.socials;
-        balloonText = "Dúvidas sobre Residencial Terapêutico? Fale conosco!";
-    }
-
-    const phone = socials.whatsapp || "5547988080041";
-    const msg = socials.whatsappMessage || "Entrei em contato pelo novo site.";
-    const whatsLink = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
+    const { balloonText, message } = getContextCopy(pathname);
+    const whatsLink = buildWhatsappUrl(message);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrollCount(prevCount => prevCount + 1);
+        if (balloonDismissed) return;
+        const onScroll = () => {
+            if (window.scrollY > 420) {
+                setShowBalloon(true);
+            }
         };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, [balloonDismissed]);
 
-        window.addEventListener("scroll", handleScroll);
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
-    useEffect(() => {
-        // Exibe o balão de diálogo na segunda rolagem e se ele não tiver sido fechado
-        if (scrollCount >= 40 && !balloonClosed) {
-            setShowBalloon(true);
-        }
-    }, [scrollCount, balloonClosed]);
-
-    const closeBalloon = () => {
+    const dismissBalloon = () => {
         setShowBalloon(false);
-        setBalloonClosed(true); // Marca o balão como fechado
+        setBalloonDismissed(true);
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 1 }}
-            className="fixed bottom-6 left-6 z-50 flex flex-col items-start"
-        >
-            {/* Balão de diálogo */}
-            {showBalloon && (
-                <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                    className="mb-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/20 relative"
-                >
-                    <div className="flex justify-between items-start gap-4">
-                        <a
-                            href={whatsLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block"
-                        >
-                            <p className="text-brand-green font-bold text-sm">{balloonTitle}</p>
-                            <p className="text-gray-600 text-xs mt-1">{balloonText}</p>
-                        </a>
-                        <button
-                            onClick={closeBalloon}
-                            className="text-gray-400 hover:text-gray-600 transition-colors"
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
-                            </svg>
-                        </button>
-                    </div>
-                    {/* Seta do balão */}
-                    <div className="absolute -bottom-2 left-4 w-4 h-4 bg-white/90 backdrop-blur-md border-r border-b border-white/20 rotate-45"></div>
-                </motion.div>
-            )}
+        <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end no-print">
+            <AnimatePresence>
+                {showBalloon && !balloonDismissed && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                        className="mb-3 max-w-xs bg-white dark:bg-brand-green border border-brand-divider dark:border-brand-gold/30 rounded-2xl shadow-2xl p-4"
+                    >
+                        <div className="flex items-start justify-between gap-3">
+                            <a
+                                href={whatsLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-location="floating_balloon"
+                                className="block"
+                            >
+                                <p className="text-brand-green dark:text-brand-gold-light font-bold text-sm">
+                                    Acolhimento Rede Salomão
+                                </p>
+                                <p className="text-brand-ink/75 dark:text-brand-offwhite/80 text-xs mt-1 leading-relaxed">
+                                    {balloonText}
+                                </p>
+                            </a>
+                            <button
+                                type="button"
+                                onClick={dismissBalloon}
+                                aria-label="Fechar aviso do WhatsApp"
+                                className="inline-flex items-center justify-center w-8 h-8 -mt-1 -mr-1 rounded-full text-brand-ink/50 dark:text-brand-offwhite/60 hover:bg-brand-green/5 dark:hover:bg-brand-gold/15 transition-colors shrink-0"
+                            >
+                                <FaTimes aria-hidden="true" size={12} />
+                            </button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
-            {/* Botão do WhatsApp */}
-            <motion.a
+            <a
                 href={whatsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                animate={{
-                    boxShadow: [
-                        "0 0 0 0px rgba(34, 197, 94, 0.4)",
-                        "0 0 0 15px rgba(34, 197, 94, 0)"
-                    ]
-                }}
-                transition={{
-                    boxShadow: {
-                        duration: 1.5,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                    }
-                }}
-                className="flex items-center gap-2 py-3 px-5 rounded-full shadow-2xl bg-green-500 text-white transition-all duration-300"
+                aria-label="Falar no WhatsApp com a Rede Salomão"
+                data-track-location="floating_button"
+                className="inline-flex items-center gap-2.5 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm px-5 py-3 min-h-[48px] rounded-full shadow-xl transition-transform hover:scale-105 active:scale-95"
             >
-                <FaWhatsapp size={24} />
-                <span className="font-bold text-sm tracking-wide">Contato</span>
-            </motion.a>
-        </motion.div>
+                <FaWhatsapp aria-hidden="true" size={22} />
+                <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+        </div>
     );
 }

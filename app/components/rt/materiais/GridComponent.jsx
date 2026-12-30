@@ -1,55 +1,74 @@
-"use client";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { FaFileAlt, FaArrowRight } from "react-icons/fa";
+import { FaExternalLinkAlt, FaFileAlt } from "react-icons/fa";
+
+const NORMATIVAS = [
+    {
+        scope: "SRT · Saúde Mental",
+        title: "Portaria GM/MS nº 106, de 11 de fevereiro de 2000",
+        description:
+            "Institui os Serviços Residenciais Terapêuticos (SRT) no âmbito do SUS e estabelece as diretrizes fundamentais de funcionamento e acolhimento comunitário.",
+        link: "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2000/prt0106_11_02_2000.html",
+    },
+    {
+        scope: "SRT · Saúde Mental",
+        title: "Portaria GM/MS nº 3.090, de 23 de dezembro de 2011",
+        description:
+            "Altera a Portaria nº 106/2000 e dispõe, no âmbito da Rede de Atenção Psicossocial (RAPS), sobre estrutura, modalidades e custeio dos Serviços Residenciais Terapêuticos.",
+        link: "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt3090_23_12_2011_rep.html",
+    },
+    {
+        scope: "SRT · Reforma Psiquiátrica",
+        title: "Lei Federal nº 10.216, de 6 de abril de 2001",
+        description:
+            "Dispõe sobre a proteção e os direitos das pessoas com transtornos mentais e redireciona o modelo assistencial em saúde mental no Brasil.",
+        link: "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10216.htm",
+    },
+    {
+        scope: "SRI · Pessoa com Deficiência",
+        title: "Lei Federal nº 13.146/2015 — Lei Brasileira de Inclusão (LBI)",
+        description:
+            "Institui o Estatuto da Pessoa com Deficiência, destinado a assegurar e promover, em condições de igualdade, o exercício dos direitos e liberdades fundamentais das Pessoas com Deficiência (PcD).",
+        link: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
+    },
+    {
+        scope: "SRI · Assistência Social (SUAS)",
+        title: "Resolução CNAS nº 109, de 11 de novembro de 2009",
+        description:
+            "Aprova a Tipificação Nacional de Serviços Socioassistenciais, incluindo o Serviço de Acolhimento Institucional em Residência Inclusiva na Proteção Social Especial de Alta Complexidade.",
+        link: "https://www.mds.gov.br/webarquivos/publicacao/assistencia_social/Normativas/tipificacao.pdf",
+    },
+];
 
 export default function MateriaisGridComponent() {
-    const cardsData = [
-        {
-            title: "PORTARIA Nº 106, DE 11 DE FEVEREIRO DE 2000",
-            description: "Emitido pelo Ministério da Saúde, esta portaria cria o Serviço Residencial Terapêutico (SRT) e norteia todas as diretrizes básicas para o seu funcionamento.",
-            link: "https://cetadobserva.ufba.br/sites/cetadobserva.ufba.br/files/106_0.pdf"
-        },
-        {
-            title: "PORTARIA Nº 3.090, DE 23 DE DEZEMBRO DE 2011",
-            description: "Altera a Portaria nº 106/GM/MS e dispõe, no âmbito da Rede de Atenção Psicossocial, sobre o repasse de recursos de incentivo de custeio e custeio mensal para implantação e funcionamento dos SRTs.",
-            link: "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2011/prt3090_23_12_2011_rep.html"
-        },
-    ];
-
     return (
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
-            {cardsData.map((card, index) => (
-                <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    whileHover={{ y: -6 }}
-                    className="bg-white dark:bg-brand-green-light rounded-3xl border border-slate-200 dark:border-brand-gold/15 shadow-sm hover:shadow-xl transition-all duration-300 p-8 flex flex-col justify-between h-full"
-                >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {NORMATIVAS.map((card) => (
+                <article key={card.title} className="surface-card p-7 flex flex-col justify-between">
                     <div>
-                        <div className="p-3 rounded-2xl bg-brand-green/10 dark:bg-brand-gold/15 text-brand-green dark:text-brand-gold-light w-fit mb-6">
-                            <FaFileAlt size={24} />
+                        <div className="flex items-center justify-between gap-3 mb-5">
+                            <span className="p-3 rounded-2xl bg-brand-green/10 dark:bg-brand-gold/15 text-brand-green dark:text-brand-gold-light">
+                                <FaFileAlt aria-hidden="true" size={20} />
+                            </span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-offwhite dark:bg-brand-green-dark text-brand-green dark:text-brand-gold-light border border-brand-divider dark:border-brand-gold/25">
+                                {card.scope}
+                            </span>
                         </div>
-                        <h3 className="font-serif text-lg md:text-xl font-bold text-brand-green dark:text-brand-gold mb-3 leading-snug">
+                        <h2 className="font-serif text-xl font-bold text-brand-green dark:text-brand-gold-light mb-3 leading-snug">
                             {card.title}
-                        </h3>
-                        <p className="text-brand-ink/75 dark:text-brand-offwhite/80 text-sm md:text-base leading-relaxed mb-8">
+                        </h2>
+                        <p className="text-brand-ink/80 dark:text-brand-offwhite/80 text-sm sm:text-base leading-relaxed mb-6">
                             {card.description}
                         </p>
                     </div>
-                    <div>
-                        <Link
-                            href={card.link}
-                            className="inline-flex items-center justify-center gap-2 w-full bg-brand-green hover:bg-brand-green-dark text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-brand-green/20 text-sm dark:bg-brand-gold dark:text-brand-green dark:hover:bg-brand-gold-light"
-                            target="_blank"
-                        >
-                            Acessar o material <FaArrowRight className="text-xs" />
-                        </Link>
-                    </div>
-                </motion.div>
+                    <a
+                        href={card.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary text-xs sm:text-sm w-full"
+                    >
+                        <span>Consultar documento oficial</span>
+                        <FaExternalLinkAlt aria-hidden="true" size={12} />
+                    </a>
+                </article>
             ))}
         </div>
     );

@@ -17,68 +17,62 @@ module.exports = {
                 "rtback": "url('/bg-rt.webp')",
             },
             colors: {
-                "rt-primary": "#C2A14E",
-                "rt-info": "#E6C880",
-                "rt-green": "#0F3221",
-                "rt-white": "#F8F8F5",
-                "rt-dark": "#0D0D0D",
-                'ri-blue': '#C2A14E',
-                "ri-primary" : '#0F3221',
-                "ri-green": '#0A2418',
-                "ri-greenest": '#1B402B',
-                "ri-bluest": '#E6C880',
-                "ri-soft-green": '#BDF2D9',
+                // Tokens legados remapeados para a paleta oficial do Manual v1.0
+                "rt-primary": "#C9A86A",
+                "rt-info": "#E5C383",
+                "rt-green": "#0F3B25",
+                "rt-white": "#F4F5F0",
+                "rt-dark": "#222B25",
+                "ri-blue": "#C9A86A",
+                "ri-primary": "#0F3B25",
+                "ri-green": "#082114",
+                "ri-greenest": "#184C32",
+                "ri-bluest": "#E5C383",
+                "ri-soft-green": "#BDF2D9",
+
+                // Paleta oficial Rede Salomão (Manual de Identidade Visual v1.0)
                 "brand": {
-                    "green": "#0F3221",
-                    "green-dark": "#0A2418",
-                    "green-light": "#1B402B",
-                    "gold": "#C2A14E",
-                    "gold-light": "#E6C880",
-                    "gold-dark": "#9C7E3C",
-                    "offwhite": "#F8F8F5",
-                    "ink": "#0D0D0D",
+                    "green": "#0F3B25",       // Verde Salomão / Verde Floresta
+                    "green-dark": "#082114",  // Verde Sombra
+                    "green-light": "#184C32", // Superfície elevada em modo escuro
+                    "gold": "#C9A86A",        // Dourado Metálico
+                    "gold-light": "#E5C383",  // Dourado Suave
+                    "gold-dark": "#9C7E3C",   // Bordas e detalhes
+                    "gold-text": "#7A5E26",   // Dourado acessível WCAG AA (5.3:1) sobre Off-White
+                    "offwhite": "#F4F5F0",    // Off-White Parede
+                    "divider": "#E0E3DD",     // Cinza Divisor
+                    "ink": "#222B25",         // Grafite Leitura
                 },
             },
             fontFamily: {
-                script: ["Lucien Schoenschriftv CAT", "cursive"],
-                nunito: ["var(--font-nunito)", "sans-serif"],
-                mont: ["var(--font-montserrat)", "sans-serif"],
-                cardo: ["var(--font-delius)", "sans-serif"],
+                script: ["var(--font-script)", "cursive"],
                 serif: ["var(--font-serif)", "Georgia", "serif"],
-                sans: ["var(--font-montserrat)", "var(--font-nunito)", "sans-serif"],
+                sans: ["var(--font-montserrat)", "system-ui", "sans-serif"],
+                // Aliases legados preservados para compatibilidade
+                mont: ["var(--font-montserrat)", "system-ui", "sans-serif"],
+                nunito: ["var(--font-montserrat)", "system-ui", "sans-serif"],
+                cardo: ["var(--font-serif)", "Georgia", "serif"],
             },
         },
     },
     plugins: [],
     safelist: [
-        'bg-rt-green',
-        'text-rt-green',
-        'bg-ri-primary',
-        'text-ri-primary',
-        'bg-ri-blue',
-        'text-ri-blue',
-        'hover:text-rt-dark',
-        'hover:text-rt-primary',
-        'hover:text-rt-info',
-        'hover:text-ri-blue',
-        'hover:text-ri-primary',
-        'hover:shadow-rt-dark',
-        'hover:shadow-rt-primary',
-
-        // Brand tokens (novo branding — Ver Salomão)
-        'bg-brand-green',
-        'text-brand-green',
-        'bg-brand-green-dark',
-        'bg-brand-green-light',
-        'text-brand-gold',
-        'bg-brand-gold',
-        'border-brand-gold',
-        'bg-brand-gold-light',
-        'bg-brand-gold-dark',
-        'bg-brand-offwhite',
-        'text-brand-offwhite',
-        'text-brand-ink',
-        'font-serif',
-        'font-sans',
-    ]
+        "bg-brand-green",
+        "text-brand-green",
+        "bg-brand-green-dark",
+        "bg-brand-green-light",
+        "text-brand-gold",
+        "bg-brand-gold",
+        "border-brand-gold",
+        "bg-brand-gold-light",
+        "bg-brand-gold-dark",
+        "text-brand-gold-text",
+        "bg-brand-offwhite",
+        "text-brand-offwhite",
+        "border-brand-divider",
+        "text-brand-ink",
+        "font-serif",
+        "font-sans",
+        "font-script",
+    ],
 };
