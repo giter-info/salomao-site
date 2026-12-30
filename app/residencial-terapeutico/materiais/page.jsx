@@ -1,29 +1,33 @@
-import SharedNavbar from "@/app/components/shared/SharedNavbar";
-import SharedFooter from "@/app/components/shared/SharedFooter";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import ServiceSubnav from "@/app/components/layout/ServiceSubnav";
 import MateriaisPageComponent from "@/app/components/rt/materiais/PageComponent";
-import { rtConfig } from "@/app/config/rt.config";
 
 export const metadata = {
-    title: "Materiais Úteis",
-    description: "Acesse documentos e cartilhas sobre o funcionamento das residências terapêuticas, desospitalização e reintegração social na Rede Salomão.",
+    title: "Materiais e Legislação — RAPS e SUAS",
+    description:
+        "Acesse as principais portarias, leis e normativas federais sobre Serviços Residenciais Terapêuticos (SRT) e Residências Inclusivas (SRI): Portarias 106/2000 e 3.090/2011, Lei 10.216/2001, LBI e Resolução CNAS 109/2009.",
     keywords: [
-        "Materiais Úteis",
-        "Cartilhas Saúde Mental",
-        "Desospitalização",
-        "Reintegração Social",
-        "Rede Salomão"
+        "Portaria 3090",
+        "Portaria 106",
+        "Lei 10216",
+        "Lei Brasileira de Inclusão",
+        "Resolução CNAS 109",
+        "Materiais RAPS SUAS",
     ],
 };
 
-export default function SaibaMaisPage() {
+export default function MateriaisPage() {
     return (
         <>
-            <SharedNavbar config={rtConfig} />
-            <MateriaisPageComponent/>
-            <WhatsAppButton/>
-            <SharedFooter config={rtConfig} />
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Residencial Terapêutico (SRT)", href: "/residencial-terapeutico" },
+                    { label: "Materiais e Normativas" },
+                ]}
+            />
+            <ServiceSubnav serviceKey="SRT" />
+            <MateriaisPageComponent />
         </>
-
     );
 }

@@ -2,15 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------
+   Identidade Visual Oficial — Rede Salomão (Manual v1.0)
+   Paleta oficial: Verde Salomão (#0F3B25), Verde Sombra (#082114),
+   Dourado Metálico (#C9A86A), Dourado Suave (#E5C383),
+   Off-White Parede (#F4F5F0), Cinza Divisor (#E0E3DD), Grafite (#222B25).
+   --------------------------------------------------------------- */
+:root {
+  --color-green: #0f3b25;
+  --color-green-dark: #082114;
+  --color-green-light: #184c32;
+  --color-gold: #c9a86a;
+  --color-gold-light: #e5c383;
+  --color-gold-dark: #9c7e3c;
+  --color-gold-text: #7a5e26;
+  --color-offwhite: #f4f5f0;
+  --color-divider: #e0e3dd;
+  --color-ink: #222b25;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   color: var(--color-ink);
   background-color: var(--color-offwhite);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .prose-measure {
+    max-width: 68ch;
   }
 }
 
@@ -18,54 +53,16 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-gold);
   outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Adicione esse estilo se você estiver lidando com o menu suspenso */
-.dropdown-menu {
-  display: none;
-}
-.dropdown-menu.show {
-  display: block;
-}
-
-#home {
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
+  border-radius: 6px;
 }
 
 /* ---------------------------------------------------------------
-   Novo branding — Rede Salomão
-   Tokens de tema (light/dark). Consumidos via var(--color-*).
-   Fonte: public/new-site.pdf (deck out/2026).
-   --------------------------------------------------------------- */
-:root {
-  --color-green: #0f3221;       /* Verde Salomão */
-  --color-green-dark: #0a2418;
-  --color-green-light: #1b402b; /* Verde Floresta */
-  --color-gold: #c2a14e;        /* Dourado Metálico */
-  --color-gold-light: #e6c880;
-  --color-gold-dark: #9c7e3c;
-  --color-offwhite: #f8f8f5;    /* Off-White */
-  --color-ink: #0d0d0d;
-}
-
-.dark {
-  --color-green: #0f3221;
-  --color-green-dark: #0a2418;
-  --color-green-light: #1b402b;
-  --color-offwhite: #f8f8f5;
-  --color-ink: #f8f8f5;
-}
-
-/* ---------------------------------------------------------------
-   Tema escuro — inverte as superfícies claras (off-white) para o
-   Verde Salomão e ajusta o texto para manter contraste (WCAG AA).
-   Escopo restrito a `.dark`; seções verdes permanecem verdes.
+   Tema Escuro — inverte superfícies claras para Verde Sombra/Salomão
+   mantendo contraste WCAG 2.1 AA em todos os elementos.
    --------------------------------------------------------------- */
 .dark {
   color-scheme: dark;
+  --color-ink: #f4f5f0;
 }
 
 .dark body {
@@ -73,48 +70,42 @@ body {
   color: var(--color-offwhite);
 }
 
-.dark .bg-brand-offwhite {
-  background-color: var(--color-green-dark);
-}
-
-.dark .text-brand-ink,
-.dark .text-brand-ink\/70 {
-  color: var(--color-offwhite);
-}
-
-.dark .text-brand-green {
-  color: var(--color-gold-light);
-}
-
-/* Botões/áreas com fundo dourado: manter o texto verde independente do tema,
-   para contraste com o dourado. Cobre o próprio elemento e os descendentes
-   com `text-brand-green` (ícones, spans), vencendo `.dark .text-brand-green`. */
+/* Botões/áreas com fundo dourado sólido: manter texto Verde Salomão (contraste AA 5.5:1) */
 .dark .bg-brand-gold,
 .dark .bg-brand-gold.text-brand-green,
-.dark .bg-brand-gold .text-brand-green {
+.dark .bg-brand-gold .text-brand-green,
+.bg-brand-gold,
+.bg-brand-gold .text-brand-green {
   color: var(--color-green);
 }
 
-.dark .border-slate-100,
-.dark .border-slate-200 {
-  border-color: rgba(194, 161, 78, 0.25);
-}
-
 /* ---------------------------------------------------------------
-   Superfícies e cards — identidade Rede Salomão
+   Superfícies e cards padronizados
    --------------------------------------------------------------- */
 @layer components {
   .surface-card {
-    @apply bg-white dark:bg-brand-green-light border border-slate-200/70 dark:border-brand-gold/15 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300;
+    @apply bg-white dark:bg-brand-green border border-brand-divider dark:border-brand-gold/25 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply bg-brand-green-dark/80 backdrop-blur-md border border-brand-gold/25 rounded-3xl shadow-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold text-brand-green font-bold px-6 py-3 min-h-[44px] hover:bg-brand-gold-light transition-all duration-300 shadow-md disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-green text-brand-green dark:border-brand-gold/60 dark:text-brand-gold-light font-bold px-6 py-3 min-h-[44px] hover:bg-brand-green/5 dark:hover:bg-brand-gold/10 transition-all duration-300;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-gold/70 text-brand-gold-light font-bold px-6 py-3 min-h-[44px] hover:bg-brand-gold/15 transition-all duration-300;
   }
 }
 
 /* ---------------------------------------------------------------
-   Efeito "malha dourada" para heroes (Rede Salomão).
-   Grade dourada sutil + brilho que acompanha o ponteiro.
-   Controlado pelas CSS vars --mesh-x / --mesh-y (0–100%), definidas
-   via JS em app/components/layout/GoldMesh.jsx. Só ativa com mouse
-   (pointer fine); em touch permanece apenas a grade discreta.
+   Malha dourada interativa para heroes
    --------------------------------------------------------------- */
 .gold-mesh {
   --mesh-x: 50%;
@@ -131,15 +122,15 @@ body {
   position: absolute;
   inset: -1px;
   background-image:
-    linear-gradient(to right, rgba(194, 161, 78, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(194, 161, 78, 0.15) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 168, 106, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 168, 106, 0.14) 1px, transparent 1px);
   background-size: var(--mesh-cell) var(--mesh-cell);
 }
 
 .gold-mesh__glow {
   background-image:
-    linear-gradient(to right, rgba(230, 200, 128, 0.85) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(230, 200, 128, 0.85) 1px, transparent 1px);
+    linear-gradient(to right, rgba(229, 195, 131, 0.85) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 195, 131, 0.85) 1px, transparent 1px);
   opacity: 0;
   transition: opacity 0.35s ease;
   -webkit-mask-image: radial-gradient(220px circle at var(--mesh-x) var(--mesh-y), #000 0%, rgba(0, 0, 0, 0) 62%);
@@ -149,7 +140,7 @@ body {
 .gold-mesh__spot {
   position: absolute;
   inset: 0;
-  background: radial-gradient(260px circle at var(--mesh-x) var(--mesh-y), rgba(230, 200, 128, 0.20), rgba(230, 200, 128, 0) 60%);
+  background: radial-gradient(260px circle at var(--mesh-x) var(--mesh-y), rgba(229, 195, 131, 0.18), rgba(229, 195, 131, 0) 60%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -173,32 +164,27 @@ body {
   }
 }
 
-/* Inversão de superfícies claras legadas no tema escuro */
-.dark .bg-white {
-  background-color: var(--color-green-light);
-}
+/* ---------------------------------------------------------------
+   Estilos de impressão (Propostas Técnicas / Dossiê em PDF)
+   --------------------------------------------------------------- */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 
-.dark .bg-slate-50,
-.dark .bg-slate-100 {
-  background-color: var(--color-green-dark);
-}
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #222b25 !important;
+  }
 
-.dark .text-slate-900,
-.dark .text-slate-800,
-.dark .text-slate-700 {
-  color: var(--color-offwhite);
-}
-
-.dark .text-slate-600,
-.dark .text-slate-500 {
-  color: rgba(248, 248, 245, 0.75);
-}
-
-.dark .text-slate-400 {
-  color: rgba(248, 248, 245, 0.55);
-}
-
-.dark .bg-gray-100,
-.dark .border-gray-100 {
-  border-color: rgba(194, 161, 78, 0.25);
+  section {
+    background: #ffffff !important;
+    color: #222b25 !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    min-height: auto !important;
+  }
 }

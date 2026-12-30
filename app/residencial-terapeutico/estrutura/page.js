@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
-import { rtConfig } from "@/app/config/rt.config";
+import { getActiveUnitsByService } from "@/app/config/units.config";
 
-export default function EstruturaRedirect() {
-    // Redireciona para a primeira unidade configurada
-    const firstUnitId = rtConfig.unidades[0].id;
-    redirect(`/residencial-terapeutico/estrutura/${firstUnitId}`);
+export default function EstruturaRtRedirect() {
+    const firstUnit = getActiveUnitsByService("SRT")[0];
+    redirect(firstUnit ? firstUnit.structurePath : "/unidades?servico=SRT");
 }

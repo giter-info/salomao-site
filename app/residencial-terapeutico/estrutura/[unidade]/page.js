@@ -1,45 +1,55 @@
-import SharedNavbar from "@/app/components/shared/SharedNavbar";
-import SharedFooter from "@/app/components/shared/SharedFooter";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
+import { notFound } from "next/navigation";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import ServiceSubnav from "@/app/components/layout/ServiceSubnav";
+import JsonLd from "@/app/components/layout/JsonLd";
 import EstruturaPageComponent, { EstruturaContent } from "@/app/components/rt/estrutura/PageComponent";
 import EstruturaGridComponent from "@/app/components/rt/estrutura/EstruturaGridComponent";
-import { rtConfig } from "@/app/config/rt.config";
-import { notFound } from "next/navigation";
+import { getActiveUnitsByService, getUnitByServiceAndId } from "@/app/config/units.config";
+import { localBusinessSchema } from "@/app/config/seo.config";
+
+export function generateStaticParams() {
+    return getActiveUnitsByService("SRT").map((unit) => ({ unidade: unit.id }));
+}
 
 export async function generateMetadata({ params }) {
     const { unidade: unidadeId } = await params;
-    const unidade = rtConfig.unidades.find(u => u.id === unidadeId);
+    const unit = getUnitByServiceAndId("SRT", unidadeId);
 
-    if (!unidade) {
-        return {
-            title: "Estrutura do Residencial Terapêutico",
-        };
+    if (!unit) {
+        return { title: "Estrutura — Residencial Terapêutico (SRT)" };
     }
 
     return {
-        title: `Estrutura - ${unidade.nome}`,
-        description: `Conheça as instalações e a estrutura física da ${unidade.nome} do Residencial Terapêutico Salomão. Ambientes acolhedores, limpos e seguros.`,
-        keywords: [unidade.nome, "Estrutura Residencial Terapêutico", "Galeria de Fotos", "Rede Salomão"]
+        title: `Estrutura — ${unit.name}`,
+        description: `${unit.summary} Endereço: ${unit.fullAddress}.`,
+        keywords: [unit.name, unit.city, "Residencial Terapêutico", "Estrutura", "Rede Salomão"],
     };
 }
 
-export default async function UnidadeEstruturaPage({ params }) {
+export default async function UnidadeEstruturaRtPage({ params }) {
     const { unidade: unidadeId } = await params;
-    const unidade = rtConfig.unidades.find(u => u.id === unidadeId);
+    const unit = getUnitByServiceAndId("SRT", unidadeId);
 
-    if (!unidade) {
+    if (!unit) {
         notFound();
     }
 
     return (
         <>
-            <SharedNavbar config={rtConfig} />
-            <EstruturaPageComponent config={rtConfig} unidade={unidade} />
-            <EstruturaContent config={rtConfig}>
-                <EstruturaGridComponent images={unidade.imagens} theme={rtConfig.theme} />
+            <JsonLd data={localBusinessSchema(unit, unit.structurePath)} />
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Residencial Terapêutico (SRT)", href: "/residencial-terapeutico" },
+                    { label: "Unidades", href: "/unidades?servico=SRT" },
+                    { label: unit.name },
+                ]}
+            />
+            <ServiceSubnav serviceKey="SRT" />
+            <EstruturaPageComponent unit={unit} />
+            <EstruturaContent>
+                <EstruturaGridComponent images={unit.gallery} unit={unit} />
             </EstruturaContent>
-            <WhatsAppButton />
-            <SharedFooter config={rtConfig} />
         </>
     );
 }

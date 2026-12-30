@@ -1,28 +1,33 @@
-import RootNavbar from "@/app/components/root/Navbar";
-import Footer from "@/app/components/root/Footer";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
-import ApresentacaoClient from "./ApresentacaoClient";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import ServiceSubnav from "@/app/components/layout/ServiceSubnav";
+import ApresentacaoClient from "@/app/apresentacao/ApresentacaoClient";
 
 export const metadata = {
-    title: "Apresentação do Residencial Terapêutico",
-    description: "Conheça a proposta técnica do Residencial Terapêutico Salomão. Entenda os nossos eixos de cuidado e o plano de reabilitação de 12 meses.",
+    title: "Proposta Técnica — Residencial Terapêutico (SRT)",
+    description:
+        "Conheça a proposta técnica do Residencial Terapêutico Salomão: eixos de cuidado, plano de reabilitação psicossocial de 12 meses, base normativa e unidades ativas em SC.",
     keywords: [
-        "Apresentação Residencial Terapêutico",
-        "Eixos de Cuidado",
-        "Plano de Reabilitação",
-        "Saúde Mental",
+        "Proposta Técnica Residencial Terapêutico",
+        "Eixos de Cuidado SRT",
+        "Plano de Reabilitação Psicossocial",
+        "Portaria 3090",
+        "RAPS",
         "Rede Salomão",
-        "Desospitalização"
     ],
 };
 
-export default function Page() {
+export default function ApresentacaoPage() {
     return (
         <>
-            <RootNavbar/>
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Residencial Terapêutico (SRT)", href: "/residencial-terapeutico" },
+                    { label: "Proposta Técnica" },
+                ]}
+            />
+            <ServiceSubnav serviceKey="SRT" />
             <ApresentacaoClient />
-            <WhatsAppButton/>
-            <Footer/>
         </>
     );
 }

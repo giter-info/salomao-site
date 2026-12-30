@@ -1,98 +1,92 @@
-"use client";
-import * as motion from "framer-motion/client";
 import Image from "next/image";
-import { FaChevronDown } from "react-icons/fa";
+import Link from "next/link";
+import {
+    FaArrowLeft,
+    FaExternalLinkAlt,
+    FaMapMarkerAlt,
+    FaShieldAlt,
+    FaWhatsapp,
+} from "react-icons/fa";
+import BrandLogo from "@/app/components/layout/BrandLogo";
 import GoldMesh from "@/app/components/layout/GoldMesh";
+import { buildWhatsappUrl } from "@/app/config/whatsapp.config";
 
-export default function EstruturaPageComponent({ config, unidade }) {
-    const { theme, home } = config;
+export default function EstruturaPageComponent({ unit }) {
+    if (!unit) return null;
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.3,
-                delayChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8, ease: "easeOut" },
-        },
-    };
-
-    const scrollToGrid = () => {
-        const gridSection = document.getElementById('estrutura-grid');
-        if (gridSection) {
-            gridSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+    const bgImage = unit.serviceType === "SRI" ? "/bg-ri.webp" : "/bg-rt.webp";
 
     return (
-        <section id="atendidas" className="relative min-h-[70vh] flex items-center overflow-hidden pt-20 bg-brand-green">
-            {theme.homeBgImage && (
-                <motion.div
-                    initial={{ scale: 1.1, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1.5, ease: "easeOut" }}
-                    className="absolute inset-0 -z-10"
-                >
-                    <Image
-                        src={theme.homeBgImage}
-                        alt="Background"
-                        fill
-                        priority
-                        className="object-cover opacity-25"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-brand-green-dark/95 via-brand-green/90 to-brand-green-dark/95" />
-                </motion.div>
-            )}
-            <GoldMesh />
-            <div className="container mx-auto px-4 z-10">
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="text-center"
-                >
-                    <motion.div variants={itemVariants} className="mb-8">
-                        <div className="relative group inline-block">
-                            <Image
-                                src={home.logo}
-                                alt="Logo"
-                                className="w-40 md:w-56 h-auto mx-auto"
-                                priority
-                            />
-                        </div>
-                    </motion.div>
-                    
-                    <motion.h2
-                        variants={itemVariants}
-                        className={`font-serif text-4xl md:text-6xl font-bold text-white mb-10 drop-shadow-sm`}
-                    >
-                        Imagens da {unidade?.nome || "Estrutura"}
-                    </motion.h2>
-
-                    <motion.button
-                        variants={itemVariants}
-                        onClick={scrollToGrid}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className={`inline-flex items-center gap-2 ${theme.textAccent === 'text-rt-primary' ? 'bg-brand-gold/10 border border-brand-gold/40 text-brand-gold' : 'bg-white/10 border-white/30 text-white'} backdrop-blur-sm px-8 py-4 rounded-full font-bold transition-all hover:bg-brand-gold/20`}
-                    >
-                        Ver galeria <FaChevronDown className="text-sm" />
-                    </motion.button>
-                </motion.div>
+        <section className="relative bg-brand-green text-brand-offwhite py-16 sm:py-20 overflow-hidden">
+            <div className="absolute inset-0 -z-10">
+                <Image
+                    src={bgImage}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    priority
+                    className="object-cover opacity-20"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-green-dark/95 via-brand-green/92 to-brand-green-dark/95" />
             </div>
-            
-            <div className="absolute inset-0 opacity-10 -z-10">
-                <div className={`absolute inset-0 bg-gradient-to-b from-transparent to-black/20`}></div>
+            <GoldMesh />
+
+            <div className="container mx-auto px-4 max-w-4xl text-center relative z-10 space-y-5">
+                <BrandLogo variant="emblem" forceTheme="dark" />
+
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold-light">
+                    {unit.serviceLabel} · {unit.city}/{unit.state}
+                </span>
+
+                <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                    Estrutura — {unit.name}
+                </h1>
+
+                <p className="text-brand-offwhite/85 text-base sm:text-lg max-w-2xl mx-auto">
+                    {unit.summary}
+                </p>
+
+                <p className="inline-flex items-center justify-center gap-2 text-sm text-brand-gold-light font-medium">
+                    <FaMapMarkerAlt aria-hidden="true" />
+                    <span>{unit.fullAddress}</span>
+                </p>
+
+                {unit.regulatory && (
+                    <div className="max-w-2xl mx-auto p-4 rounded-2xl bg-brand-green-dark/80 border border-brand-gold/30 text-xs sm:text-sm text-brand-offwhite/90 space-y-1">
+                        <p className="font-bold text-brand-gold-light inline-flex items-center gap-2">
+                            <FaShieldAlt aria-hidden="true" /> {unit.regulatory.razaoSocial}
+                        </p>
+                        <p>
+                            <strong>CNPJ:</strong> {unit.regulatory.cnpj} · <strong>CNES:</strong> {unit.regulatory.cnes} ·{" "}
+                            <strong>Alvará Sanitário:</strong> {unit.regulatory.alvaraSanitario}
+                        </p>
+                    </div>
+                )}
+
+                <div className="flex flex-wrap justify-center gap-3 pt-3">
+                    <a
+                        href={buildWhatsappUrl(unit.whatsMsg)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary text-sm"
+                    >
+                        <FaWhatsapp aria-hidden="true" size={17} />
+                        <span>Agendar visita nesta unidade</span>
+                    </a>
+                    <a
+                        href={unit.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-outline-dark text-sm"
+                    >
+                        <span>Abrir no Google Maps</span>
+                        <FaExternalLinkAlt aria-hidden="true" size={12} />
+                    </a>
+                    <Link href="/unidades" className="btn-outline-dark text-sm">
+                        <FaArrowLeft aria-hidden="true" size={12} />
+                        <span>Todas as unidades</span>
+                    </Link>
+                </div>
             </div>
         </section>
     );
@@ -100,10 +94,8 @@ export default function EstruturaPageComponent({ config, unidade }) {
 
 export function EstruturaContent({ children }) {
     return (
-        <div id="estrutura-grid" className="bg-brand-offwhite dark:bg-brand-green-dark py-24 scroll-mt-20">
-            <div className="container mx-auto px-4">
-                {children}
-            </div>
-        </div>
+        <section id="estrutura-grid" className="bg-brand-offwhite dark:bg-brand-green-dark py-16 sm:py-20 scroll-mt-20">
+            <div className="container mx-auto px-4 max-w-6xl">{children}</div>
+        </section>
     );
 }

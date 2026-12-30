@@ -1,36 +1,50 @@
 "use client";
-import {useEffect, useState} from "react";
-import {FaSun, FaMoon} from "react-icons/fa";
+import { useCallback, useSyncExternalStore } from "react";
+import { FaMoon, FaSun } from "react-icons/fa";
 
-export default function ThemeToggle({className = ""}) {
-    const [theme, setTheme] = useState("light");
-
-    useEffect(() => {
-        const stored = localStorage.getItem("theme");
-        const initial = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        setTheme(initial);
-        document.documentElement.classList.toggle("dark", initial === "dark");
-    }, []);
-
-    const toggle = () => {
-        const next = theme === "dark" ? "light" : "dark";
-        setTheme(next);
-        localStorage.setItem("theme", next);
-        document.documentElement.classList.toggle("dark", next === "dark");
+function subscribe(callback) {
+    if (typeof window === "undefined") return () => {};
+    const observer = new MutationObserver(callback);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("storage", callback);
+    return () => {
+        observer.disconnect();
+        window.removeEventListener("storage", callback);
     };
+}
 
-    const isDark = theme === "dark";
+function getSnapshot() {
+    if (typeof document === "undefined") return false;
+    return document.documentElement.classList.contains("dark");
+}
+
+function getServerSnapshot() {
+    return false;
+}
+
+export default function ThemeToggle({ className = "" }) {
+    const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+    const toggle = useCallback(() => {
+        const nextDark = !document.documentElement.classList.contains("dark");
+        document.documentElement.classList.toggle("dark", nextDark);
+        try {
+            localStorage.setItem("theme", nextDark ? "dark" : "light");
+        } catch {
+            // Ignorar se localStorage estiver bloqueado
+        }
+    }, []);
 
     return (
         <button
             type="button"
             onClick={toggle}
-            aria-label={isDark ? "Ativar tema claro" : "Ativar tema escuro"}
+            aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
             aria-pressed={isDark}
-            title={isDark ? "Tema claro" : "Tema escuro"}
-            className={`inline-flex items-center justify-center w-10 h-10 rounded-full border border-brand-gold/40 dark:text-brand-offwhite dark:hover:text-brand-gold hover:text-brand-ink text-brand-gold hover:border-brand-ink transition-colors focus:outline-none focus:ring-2 focus:ring-brand-gold/60 ${className}`}
+            title={isDark ? "Modo claro" : "Modo escuro"}
+            className={`inline-flex items-center justify-center w-11 h-11 rounded-full border border-brand-green/25 dark:border-brand-gold/40 text-brand-green dark:text-brand-gold-light hover:bg-brand-green/5 dark:hover:bg-brand-gold/15 transition-colors ${className}`}
         >
-            {isDark ? <FaSun size={16}/> : <FaMoon size={16}/>}
+            {isDark ? <FaSun aria-hidden="true" size={16} /> : <FaMoon aria-hidden="true" size={16} />}
         </button>
     );
 }

@@ -1,45 +1,55 @@
-import SharedNavbar from "@/app/components/shared/SharedNavbar";
-import SharedFooter from "@/app/components/shared/SharedFooter";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
+import { notFound } from "next/navigation";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import ServiceSubnav from "@/app/components/layout/ServiceSubnav";
+import JsonLd from "@/app/components/layout/JsonLd";
 import EstruturaPageComponent, { EstruturaContent } from "@/app/components/rt/estrutura/PageComponent";
 import EstruturaGridComponent from "@/app/components/rt/estrutura/EstruturaGridComponent";
-import { riConfig } from "@/app/config/ri.config";
-import { notFound } from "next/navigation";
+import { getActiveUnitsByService, getUnitByServiceAndId } from "@/app/config/units.config";
+import { localBusinessSchema } from "@/app/config/seo.config";
+
+export function generateStaticParams() {
+    return getActiveUnitsByService("SRI").map((unit) => ({ unidade: unit.id }));
+}
 
 export async function generateMetadata({ params }) {
     const { unidade: unidadeId } = await params;
-    const unidade = riConfig.unidades.find(u => u.id === unidadeId);
+    const unit = getUnitByServiceAndId("SRI", unidadeId);
 
-    if (!unidade) {
-        return {
-            title: "Estrutura da Residência Inclusiva",
-        };
+    if (!unit) {
+        return { title: "Estrutura — Residência Inclusiva (SRI)" };
     }
 
     return {
-        title: `Estrutura - ${unidade.nome}`,
-        description: `Explore a estrutura física e as instalações adaptadas da ${unidade.nome} da Residência Inclusiva Salomão em Blumenau.`,
-        keywords: [unidade.nome, "Estrutura Residência Inclusiva", "Acessibilidade Blumenau", "Rede Salomão"]
+        title: `Estrutura — ${unit.name}`,
+        description: `${unit.summary} Endereço: ${unit.fullAddress}.`,
+        keywords: [unit.name, unit.city, "Residência Inclusiva", "Acessibilidade NBR 9050", "Rede Salomão"],
     };
 }
 
-export default async function UnidadeEstruturaPage({ params }) {
+export default async function UnidadeEstruturaRiPage({ params }) {
     const { unidade: unidadeId } = await params;
-    const unidade = riConfig.unidades.find(u => u.id === unidadeId);
+    const unit = getUnitByServiceAndId("SRI", unidadeId);
 
-    if (!unidade) {
+    if (!unit) {
         notFound();
     }
 
     return (
         <>
-            <SharedNavbar config={riConfig} />
-            <EstruturaPageComponent config={riConfig} unidade={unidade} />
-            <EstruturaContent config={riConfig}>
-                <EstruturaGridComponent images={unidade.imagens} theme={riConfig.theme} />
+            <JsonLd data={localBusinessSchema(unit, unit.structurePath)} />
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Residência Inclusiva (SRI)", href: "/residencia-inclusiva" },
+                    { label: "Unidades", href: "/unidades?servico=SRI" },
+                    { label: unit.name },
+                ]}
+            />
+            <ServiceSubnav serviceKey="SRI" />
+            <EstruturaPageComponent unit={unit} />
+            <EstruturaContent>
+                <EstruturaGridComponent images={unit.gallery} unit={unit} />
             </EstruturaContent>
-            <WhatsAppButton />
-            <SharedFooter config={riConfig} />
         </>
     );
 }

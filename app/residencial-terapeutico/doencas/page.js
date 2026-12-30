@@ -1,29 +1,33 @@
-import SharedNavbar from "@/app/components/shared/SharedNavbar";
-import SharedFooter from "@/app/components/shared/SharedFooter";
+import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
+import ServiceSubnav from "@/app/components/layout/ServiceSubnav";
 import DoencasPageComponent from "@/app/components/rt/doencas/PageComponent";
-import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
-import { rtConfig } from "@/app/config/rt.config";
 
 export const metadata = {
-    title: "Doenças Atendidas",
-    description: "Veja os principais transtornos psicóticos e de humor atendidos pelo Residencial Terapêutico Salomão. Apoio clínico especializado para Esquizofrenia, Bipolaridade e Depressão Grave.",
+    title: "Transtornos Atendidos — Residencial Terapêutico (SRT)",
+    description:
+        "Conheça os principais transtornos psicóticos e de humor acolhidos pelo Residencial Terapêutico Salomão: esquizofrenia, transtorno afetivo bipolar, transtorno esquizoafetivo e outros.",
     keywords: [
-        "Doenças Atendidas",
+        "Transtornos Atendidos",
         "Transtornos Psicóticos",
         "Esquizofrenia",
-        "Transtorno Bipolar",
-        "Depressão Grave com Psicose",
-        "Apoio Psiquiátrico"
+        "Transtorno Afetivo Bipolar",
+        "Depressão Grave com Sintomas Psicóticos",
+        "Residencial Terapêutico",
     ],
 };
 
-export default function Home() {
+export default function DoencasPage() {
     return (
         <>
-            <SharedNavbar config={rtConfig} />
+            <Breadcrumbs
+                items={[
+                    { label: "Início", href: "/" },
+                    { label: "Residencial Terapêutico (SRT)", href: "/residencial-terapeutico" },
+                    { label: "Transtornos Atendidos" },
+                ]}
+            />
+            <ServiceSubnav serviceKey="SRT" />
             <DoencasPageComponent />
-            <WhatsAppButton/>
-            <SharedFooter config={rtConfig} />
         </>
     );
 }
