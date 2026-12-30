@@ -76,7 +76,8 @@ export default function SiteHeader() {
     };
 
     return (
-        <header className="sticky top-0 z-50 w-full bg-brand-offwhite/95 dark:bg-brand-green/95 text-brand-green dark:text-brand-offwhite border-b border-brand-divider dark:border-brand-gold/25 shadow-sm backdrop-blur-md transition-colors duration-300 no-print">
+        <>
+            <header className="sticky top-0 z-50 w-full bg-brand-offwhite/95 dark:bg-brand-green/95 text-brand-green dark:text-brand-offwhite border-b border-brand-divider dark:border-brand-gold/25 shadow-sm backdrop-blur-md transition-colors duration-300 no-print">
             <div className="container mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
                 {/* Logo Institucional Único (sem duplicação de texto acessível) */}
                 <Link
@@ -208,8 +209,9 @@ export default function SiteHeader() {
                     </button>
                 </div>
             </div>
+            </header>
 
-            {/* Drawer Mobile Acessível */}
+            {/* Drawer Mobile Acessível (fora do header para não ficar preso no backdrop-blur) */}
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
@@ -221,7 +223,7 @@ export default function SiteHeader() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed inset-0 z-[100] lg:hidden bg-brand-green-dark/95 backdrop-blur-xl text-brand-offwhite overflow-y-auto"
+                        className="fixed inset-0 z-[100] lg:hidden bg-brand-green-dark/95 backdrop-blur-xl text-brand-offwhite overflow-y-auto no-print"
                     >
                         <div className="container mx-auto px-5 py-5 flex flex-col min-h-full">
                             <div className="flex items-center justify-between pb-4 border-b border-brand-gold/20">
@@ -311,6 +313,6 @@ export default function SiteHeader() {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </header>
+        </>
     );
 }
